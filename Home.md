@@ -1,0 +1,5 @@
+## What is Rancor?
+
+Besides being Jabba the Hutt's pet that tried to eat Luke? It's also a [Laravel](http://www.laravel.com/) Package built to help you create a web app, by doing the heavy work for you and implementing the most common features used by fictional factions and/or groups of the [Star Wars Combine](https://www.swcombine.com) MMORP.
+
+Right out of the box, installing this package to a fresh installation of Laravel will allow you to consume the web services provided by the MMORPG, such as a list of sectors, systems or planets, as well as important information about these resources. You can then use this data for whatever evil plan *cough* Death Star *cough* you're planning to create for your web app. However, to make things easier for developers, the Rancor package already comes with a scanning system built in, that allows the user to upload an XML scan of a system, and store it in the database for future use. These scans can be filtered by coordinates, name of the owner, type of asset, and much more.
