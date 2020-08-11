@@ -92,3 +92,44 @@ Additional to Migrations, Rancor also comes with seeds that are automatically pu
 The `PermissionSeeder` class adds 33 permissions to the database, which are necessary for Rancor's API endpoint authorizations, as they are hard-coded into the package's Policies. You may choose to add more permissions as your project requires, but these 33 permissions should not be touched.
 
 The `RoleSeeder` class creates a `SuperAdmin` role and assigns it all the permissions. Roles aren't mandatory anywhere, so you may remove or add any role freely.
+
+# Events and Listeners
+
+Version 1.2.0 introduced the Audit module, that allows the Laravel app to create logs in database of important changes. At this version, this includes changing a User's rank, filling the User's `last_login` column, as well as logging the IP addresses of Users when they register and login, to be able to report multis to Combine's admins.
+
+In order to use the included events and Listeners, you need to run migrations again (see above) to add the two necessary tables to your database. Then head over to the `App\Providers\EventServiceProvider` to make sure it looks like this:
+
+```php
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
+use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Event;
+use AndrykVP\Rancor\Auth\Listeners\UserLastLogin;
+use AndrykVP\Rancor\Audit\Events\RankChange;
+use AndrykVP\Rancor\Audit\Listeners\UserLoginIP;
+use AndrykVP\Rancor\Audit\Listeners\UserRegisteredIP;
+use AndrykVP\Rancor\Audit\Listeners\UserRank;
+
+class EventServiceProvider extends ServiceProvider
+{
+    protected $listen = [
+        Registered::class => [
+            SendEmailVerificationNotification::class,
+            UserRegisteredIP::class,
+        ],
+        Login::class => [
+            UserLoginIP::class,
+            UserLastLogin::class,
+        ],
+        RankChange::class => [
+            UserRank::class,
+        ]
+    ];
+}
+
+After this, you can make use of the route `/audit/users/{id}` or `/audit/ips/{id}` to get a full log of relevant changes for the specified User id.
