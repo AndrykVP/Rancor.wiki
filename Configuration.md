@@ -131,5 +131,6 @@ class EventServiceProvider extends ServiceProvider
         ]
     ];
 }
+```
 
 After this, you can make use of the route `/audit/users/{id}` or `/audit/ips/{id}` to get a full log of relevant changes for the specified User id.
